@@ -1,0 +1,623 @@
+{
+  "schemaVersion": 1,
+  "kind": "categories",
+  "revision": 1,
+  "page": 1,
+  "items": [
+    {
+      "id": "cat.construction",
+      "parentId": null,
+      "label": {
+        "en": "Construction",
+        "ar": "البناء"
+      },
+      "kinds": [
+        "model",
+        "material"
+      ],
+      "order": 10,
+      "status": "active"
+    },
+    {
+      "id": "cat.masonry",
+      "parentId": "cat.construction",
+      "label": {
+        "en": "Masonry",
+        "ar": "الطابوق والبلوك"
+      },
+      "kinds": [
+        "material"
+      ],
+      "order": 20,
+      "status": "active"
+    },
+    {
+      "id": "cat.foundations",
+      "parentId": "cat.construction",
+      "label": {
+        "en": "Foundations",
+        "ar": "الأساسات"
+      },
+      "kinds": [
+        "model",
+        "material"
+      ],
+      "order": 30,
+      "status": "active"
+    },
+    {
+      "id": "cat.walls",
+      "parentId": "cat.construction",
+      "label": {
+        "en": "Walls",
+        "ar": "الجدران"
+      },
+      "kinds": [
+        "model",
+        "material"
+      ],
+      "order": 40,
+      "status": "active"
+    },
+    {
+      "id": "cat.doors",
+      "parentId": "cat.construction",
+      "label": {
+        "en": "Doors",
+        "ar": "الأبواب"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 50,
+      "status": "active"
+    },
+    {
+      "id": "cat.windows",
+      "parentId": "cat.construction",
+      "label": {
+        "en": "Windows",
+        "ar": "النوافذ"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 60,
+      "status": "active"
+    },
+    {
+      "id": "cat.stairs",
+      "parentId": "cat.construction",
+      "label": {
+        "en": "Stairs",
+        "ar": "السلالم"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 70,
+      "status": "active"
+    },
+    {
+      "id": "cat.architecture",
+      "parentId": null,
+      "label": {
+        "en": "Architectural details",
+        "ar": "التفاصيل المعمارية"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 80,
+      "status": "active"
+    },
+    {
+      "id": "cat.columns",
+      "parentId": "cat.architecture",
+      "label": {
+        "en": "Columns",
+        "ar": "الأعمدة"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 90,
+      "status": "active"
+    },
+    {
+      "id": "cat.capitals",
+      "parentId": "cat.architecture",
+      "label": {
+        "en": "Capitals",
+        "ar": "تيجان الأعمدة"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 100,
+      "status": "active"
+    },
+    {
+      "id": "cat.arches",
+      "parentId": "cat.architecture",
+      "label": {
+        "en": "Arches",
+        "ar": "الأقواس"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 110,
+      "status": "active"
+    },
+    {
+      "id": "cat.facade",
+      "parentId": "cat.architecture",
+      "label": {
+        "en": "Facade ornaments",
+        "ar": "زخارف الواجهات"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 120,
+      "status": "active"
+    },
+    {
+      "id": "cat.furniture",
+      "parentId": null,
+      "label": {
+        "en": "Furniture",
+        "ar": "الأثاث"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 130,
+      "status": "active"
+    },
+    {
+      "id": "cat.beds",
+      "parentId": "cat.furniture",
+      "label": {
+        "en": "Beds",
+        "ar": "الأسرّة"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 140,
+      "status": "active"
+    },
+    {
+      "id": "cat.wardrobes",
+      "parentId": "cat.furniture",
+      "label": {
+        "en": "Wardrobes",
+        "ar": "الخزائن"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 150,
+      "status": "active"
+    },
+    {
+      "id": "cat.vanities",
+      "parentId": "cat.furniture",
+      "label": {
+        "en": "Dressers and vanities",
+        "ar": "التسريحات"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 160,
+      "status": "active"
+    },
+    {
+      "id": "cat.nightstands",
+      "parentId": "cat.furniture",
+      "label": {
+        "en": "Nightstands",
+        "ar": "الكومدينات"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 170,
+      "status": "active"
+    },
+    {
+      "id": "cat.mirrors",
+      "parentId": "cat.furniture",
+      "label": {
+        "en": "Mirrors",
+        "ar": "المرايا"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 180,
+      "status": "active"
+    },
+    {
+      "id": "cat.sofas",
+      "parentId": "cat.furniture",
+      "label": {
+        "en": "Sofas",
+        "ar": "الكنبات"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 190,
+      "status": "active"
+    },
+    {
+      "id": "cat.chairs",
+      "parentId": "cat.furniture",
+      "label": {
+        "en": "Chairs",
+        "ar": "الكراسي"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 200,
+      "status": "active"
+    },
+    {
+      "id": "cat.tables",
+      "parentId": "cat.furniture",
+      "label": {
+        "en": "Tables",
+        "ar": "الطاولات"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 210,
+      "status": "active"
+    },
+    {
+      "id": "cat.desks",
+      "parentId": "cat.furniture",
+      "label": {
+        "en": "Desks",
+        "ar": "المكاتب"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 220,
+      "status": "active"
+    },
+    {
+      "id": "cat.rugs",
+      "parentId": "cat.furniture",
+      "label": {
+        "en": "Rugs",
+        "ar": "السجاد"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 230,
+      "status": "active"
+    },
+    {
+      "id": "cat.curtains",
+      "parentId": "cat.furniture",
+      "label": {
+        "en": "Curtains",
+        "ar": "الستائر"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 240,
+      "status": "active"
+    },
+    {
+      "id": "cat.lighting",
+      "parentId": null,
+      "label": {
+        "en": "Lighting",
+        "ar": "الإنارة"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 250,
+      "status": "active"
+    },
+    {
+      "id": "cat.ceiling-lights",
+      "parentId": "cat.lighting",
+      "label": {
+        "en": "Ceiling lights",
+        "ar": "إنارة السقف"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 260,
+      "status": "active"
+    },
+    {
+      "id": "cat.wall-lights",
+      "parentId": "cat.lighting",
+      "label": {
+        "en": "Wall lights",
+        "ar": "الإنارة الجدارية"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 270,
+      "status": "active"
+    },
+    {
+      "id": "cat.floor-lights",
+      "parentId": "cat.lighting",
+      "label": {
+        "en": "Floor lamps",
+        "ar": "المصابيح الأرضية"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 280,
+      "status": "active"
+    },
+    {
+      "id": "cat.street-lights",
+      "parentId": "cat.lighting",
+      "label": {
+        "en": "Street lighting",
+        "ar": "إنارة الشوارع"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 290,
+      "status": "active"
+    },
+    {
+      "id": "cat.outdoor",
+      "parentId": null,
+      "label": {
+        "en": "Outdoor and landscape",
+        "ar": "الخارج والحدائق"
+      },
+      "kinds": [
+        "model",
+        "material"
+      ],
+      "order": 300,
+      "status": "active"
+    },
+    {
+      "id": "cat.plants",
+      "parentId": "cat.outdoor",
+      "label": {
+        "en": "Plants",
+        "ar": "النباتات"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 310,
+      "status": "active"
+    },
+    {
+      "id": "cat.garden-furniture",
+      "parentId": "cat.outdoor",
+      "label": {
+        "en": "Garden furniture",
+        "ar": "أثاث الحدائق"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 320,
+      "status": "active"
+    },
+    {
+      "id": "cat.sanitary",
+      "parentId": null,
+      "label": {
+        "en": "Sanitary fixtures",
+        "ar": "التجهيزات الصحية"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 330,
+      "status": "active"
+    },
+    {
+      "id": "cat.appliances",
+      "parentId": null,
+      "label": {
+        "en": "Appliances",
+        "ar": "الأجهزة"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 340,
+      "status": "active"
+    },
+    {
+      "id": "cat.electrical",
+      "parentId": null,
+      "label": {
+        "en": "Electrical fixtures",
+        "ar": "التجهيزات الكهربائية"
+      },
+      "kinds": [
+        "model"
+      ],
+      "order": 350,
+      "status": "active"
+    },
+    {
+      "id": "cat.materials",
+      "parentId": null,
+      "label": {
+        "en": "Materials",
+        "ar": "الخامات"
+      },
+      "kinds": [
+        "material"
+      ],
+      "order": 360,
+      "status": "active"
+    },
+    {
+      "id": "cat.paint",
+      "parentId": "cat.materials",
+      "label": {
+        "en": "Wall paint",
+        "ar": "الأصباغ"
+      },
+      "kinds": [
+        "material"
+      ],
+      "order": 370,
+      "status": "active"
+    },
+    {
+      "id": "cat.tiles",
+      "parentId": "cat.materials",
+      "label": {
+        "en": "Tiles and flooring",
+        "ar": "التبليط والأرضيات"
+      },
+      "kinds": [
+        "material"
+      ],
+      "order": 380,
+      "status": "active"
+    },
+    {
+      "id": "cat.wood",
+      "parentId": "cat.materials",
+      "label": {
+        "en": "Wood",
+        "ar": "الخشب"
+      },
+      "kinds": [
+        "material"
+      ],
+      "order": 390,
+      "status": "active"
+    },
+    {
+      "id": "cat.stone",
+      "parentId": "cat.materials",
+      "label": {
+        "en": "Stone and marble",
+        "ar": "الحجر والرخام"
+      },
+      "kinds": [
+        "material"
+      ],
+      "order": 400,
+      "status": "active"
+    },
+    {
+      "id": "cat.metal",
+      "parentId": "cat.materials",
+      "label": {
+        "en": "Metal",
+        "ar": "المعادن"
+      },
+      "kinds": [
+        "material"
+      ],
+      "order": 410,
+      "status": "active"
+    },
+    {
+      "id": "cat.glass",
+      "parentId": "cat.materials",
+      "label": {
+        "en": "Glass",
+        "ar": "الزجاج"
+      },
+      "kinds": [
+        "material"
+      ],
+      "order": 420,
+      "status": "active"
+    },
+    {
+      "id": "cat.fabric",
+      "parentId": "cat.materials",
+      "label": {
+        "en": "Fabric and leather",
+        "ar": "الأقمشة والجلود"
+      },
+      "kinds": [
+        "material"
+      ],
+      "order": 430,
+      "status": "active"
+    },
+    {
+      "id": "cat.concrete",
+      "parentId": "cat.materials",
+      "label": {
+        "en": "Concrete",
+        "ar": "الخرسانة"
+      },
+      "kinds": [
+        "material"
+      ],
+      "order": 440,
+      "status": "active"
+    },
+    {
+      "id": "cat.plaster",
+      "parentId": "cat.materials",
+      "label": {
+        "en": "Plaster and stucco",
+        "ar": "الجص واللياسة"
+      },
+      "kinds": [
+        "material"
+      ],
+      "order": 450,
+      "status": "active"
+    },
+    {
+      "id": "cat.plastic",
+      "parentId": "cat.materials",
+      "label": {
+        "en": "Plastic and polymers",
+        "ar": "البلاستيك والبوليمرات"
+      },
+      "kinds": [
+        "material"
+      ],
+      "order": 460,
+      "status": "active"
+    },
+    {
+      "id": "cat.emissive",
+      "parentId": "cat.materials",
+      "label": {
+        "en": "Emissive materials",
+        "ar": "الخامات المضيئة"
+      },
+      "kinds": [
+        "material"
+      ],
+      "order": 470,
+      "status": "active"
+    }
+  ]
+}

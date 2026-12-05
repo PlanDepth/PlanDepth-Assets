@@ -1,0 +1,360 @@
+{
+  "notice": "Synthetic schema fixture only. Not downloadable; never import into publication.",
+  "sources": [
+    {
+      "id": "example.source",
+      "revision": 1,
+      "name": {
+        "en": "Synthetic demonstration",
+        "ar": "مثال توضيحي"
+      },
+      "type": "in-house",
+      "rights": {
+        "license": "DEMO-ONLY",
+        "redistributionAllowed": false
+      },
+      "status": "draft"
+    }
+  ],
+  "files": [
+    {
+      "id": "example.geometry",
+      "revision": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "bytes": 1,
+      "format": "pdb",
+      "compression": "none",
+      "url": "https://example.invalid/lamp.pdb",
+      "releaseTag": "example-not-published"
+    }
+  ],
+  "materials": [
+    {
+      "id": "example.metal",
+      "revision": 1,
+      "name": {
+        "en": "Metal",
+        "ar": "معدن"
+      },
+      "categoryIds": [
+        "cat.metal"
+      ],
+      "source": {
+        "id": "example.source",
+        "revision": 1
+      },
+      "rights": {
+        "license": "DEMO-ONLY",
+        "redistributionAllowed": false
+      },
+      "status": "draft",
+      "minAppVersion": "40.6",
+      "requiredCapabilities": [
+        "material.pbr.v1"
+      ],
+      "pbr": {
+        "baseColorRGBA": [
+          0.12,
+          0.12,
+          0.12,
+          1
+        ],
+        "metallic": 0.9,
+        "roughness": 0.35,
+        "alphaMode": "opaque"
+      },
+      "textures": []
+    },
+    {
+      "id": "example.bulb",
+      "revision": 1,
+      "name": {
+        "en": "Bulb",
+        "ar": "قلب الإنارة"
+      },
+      "categoryIds": [
+        "cat.emissive"
+      ],
+      "source": {
+        "id": "example.source",
+        "revision": 1
+      },
+      "rights": {
+        "license": "DEMO-ONLY",
+        "redistributionAllowed": false
+      },
+      "status": "draft",
+      "minAppVersion": "40.6",
+      "requiredCapabilities": [
+        "material.pbr.v1"
+      ],
+      "pbr": {
+        "baseColorRGBA": [
+          1,
+          0.9,
+          0.65,
+          1
+        ],
+        "metallic": 0,
+        "roughness": 0.4,
+        "alphaMode": "opaque",
+        "emissiveRGB": [
+          1,
+          0.7,
+          0.3
+        ],
+        "emissiveStrength": 2
+      },
+      "textures": []
+    }
+  ],
+  "models": [
+    {
+      "id": "example.street-light",
+      "revision": 1,
+      "name": {
+        "en": "Three-lamp street light",
+        "ar": "عمود إنارة بثلاثة قلوب"
+      },
+      "categoryIds": [
+        "cat.street-lights"
+      ],
+      "source": {
+        "id": "example.source",
+        "revision": 1
+      },
+      "rights": {
+        "license": "DEMO-ONLY",
+        "redistributionAllowed": false
+      },
+      "status": "draft",
+      "minAppVersion": "40.6",
+      "requiredCapabilities": [
+        "geometry.pdb.v1",
+        "placement.v1",
+        "physics.v1",
+        "lighting.v1",
+        "interaction.v1"
+      ],
+      "dimensionsM": [
+        1.2,
+        3,
+        0.9
+      ],
+      "coordinateSystem": "local-x-width-y-up-z-depth-metres",
+      "geometry": {
+        "format": "pdb",
+        "high": {
+          "id": "example.geometry",
+          "revision": 1
+        }
+      },
+      "parts": [
+        {
+          "id": "pole",
+          "selector": {
+            "type": "pdb-role",
+            "role": 0
+          },
+          "materialSlots": [
+            "metal"
+          ]
+        },
+        {
+          "id": "bulb-1",
+          "selector": {
+            "type": "pdb-role",
+            "role": 1
+          },
+          "materialSlots": [
+            "bulb"
+          ]
+        },
+        {
+          "id": "bulb-2",
+          "selector": {
+            "type": "pdb-role",
+            "role": 2
+          },
+          "materialSlots": [
+            "bulb"
+          ]
+        },
+        {
+          "id": "bulb-3",
+          "selector": {
+            "type": "pdb-role",
+            "role": 3
+          },
+          "materialSlots": [
+            "bulb"
+          ]
+        }
+      ],
+      "materialSlots": [
+        {
+          "id": "metal",
+          "defaultMaterial": {
+            "id": "example.metal",
+            "revision": 1
+          },
+          "allowedMaterials": [],
+          "userEditable": true
+        },
+        {
+          "id": "bulb",
+          "defaultMaterial": {
+            "id": "example.bulb",
+            "revision": 1
+          },
+          "allowedMaterials": [],
+          "userEditable": true
+        }
+      ],
+      "components": [
+        {
+          "type": "placement",
+          "anchors": [
+            {
+              "id": "base",
+              "surface": "floor",
+              "positionM": [
+                0,
+                0,
+                0
+              ],
+              "normal": [
+                0,
+                -1,
+                0
+              ],
+              "snapDistanceM": 0.15,
+              "alignToSurface": true,
+              "required": true
+            }
+          ],
+          "allowFreeMove": false
+        },
+        {
+          "type": "physics",
+          "bodyType": "static",
+          "colliders": [
+            {
+              "shape": "box",
+              "centerM": [
+                0,
+                1.35,
+                0
+              ],
+              "sizeM": [
+                0.18,
+                2.7,
+                0.18
+              ]
+            }
+          ],
+          "blocksWalk": true
+        },
+        {
+          "type": "lighting",
+          "lights": [
+            {
+              "id": "light-1",
+              "kind": "point",
+              "positionM": [
+                -0.4,
+                2.7,
+                0
+              ],
+              "emissivePartIds": [
+                "bulb-1"
+              ],
+              "colorRGB": [
+                1,
+                0.85,
+                0.65
+              ],
+              "temperatureK": 3000,
+              "intensity": 650,
+              "intensityUnit": "lm",
+              "rangeM": 6,
+              "castsShadows": true,
+              "powerGroupId": "main-power"
+            },
+            {
+              "id": "light-2",
+              "kind": "point",
+              "positionM": [
+                0.4,
+                2.7,
+                0
+              ],
+              "emissivePartIds": [
+                "bulb-2"
+              ],
+              "colorRGB": [
+                1,
+                0.85,
+                0.65
+              ],
+              "temperatureK": 3000,
+              "intensity": 650,
+              "intensityUnit": "lm",
+              "rangeM": 6,
+              "castsShadows": false,
+              "powerGroupId": "main-power"
+            },
+            {
+              "id": "light-3",
+              "kind": "point",
+              "positionM": [
+                0,
+                2.7,
+                0.4
+              ],
+              "emissivePartIds": [
+                "bulb-3"
+              ],
+              "colorRGB": [
+                1,
+                0.85,
+                0.65
+              ],
+              "temperatureK": 3000,
+              "intensity": 650,
+              "intensityUnit": "lm",
+              "rangeM": 6,
+              "castsShadows": false,
+              "powerGroupId": "main-power"
+            }
+          ],
+          "powerGroups": [
+            {
+              "id": "main-power",
+              "label": {
+                "en": "Lights",
+                "ar": "الإنارة"
+              },
+              "defaultOn": true,
+              "dimmable": true
+            }
+          ]
+        },
+        {
+          "type": "interaction",
+          "actions": [
+            {
+              "id": "switch",
+              "label": {
+                "en": "Switch lights",
+                "ar": "تشغيل وإطفاء"
+              },
+              "kind": "toggle-power",
+              "targetId": "main-power"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

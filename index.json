@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "catalogRevision": 1,
+  "publishedAt": "2026-12-05T00:31:56Z",
+  "state": "bootstrap",
+  "languages": [
+    "en",
+    "ar",
+    "fa",
+    "tr",
+    "fr",
+    "es",
+    "de",
+    "ru",
+    "it",
+    "pt",
+    "hi",
+    "id"
+  ],
+  "fallbackLanguage": "en",
+  "units": "m-kg-s-deg",
+  "coordinateSystem": "local-x-width-y-up-z-depth-metres",
+  "pageMaxBytes": 262144,
+  "releaseMaxFiles": 500,
+  "collections": {
+    "categories": {
+      "count": 47,
+      "pages": [
+        {
+          "path": "catalogs/categories/r000001/p000001.json",
+          "sha256": "9e8b8cbb52731505ff6e74500dd2ab303a74ee924de231961489a14fd42bcc49",
+          "bytes": 12087,
+          "count": 47,
+          "page": 1,
+          "revision": 1
+        }
+      ]
+    },
+    "companies": {
+      "count": 0,
+      "pages": [
+        {
+          "path": "catalogs/companies/r000001/p000001.json",
+          "sha256": "e4db01734881fed06b906b6df57dff225e0ce3de88311ce57e9af8d484c08bfd",
+          "bytes": 93,
+          "count": 0,
+          "page": 1,
+          "revision": 1
+        }
+      ]
+    },
+    "sources": {
+      "count": 0,
+      "pages": [
+        {
+          "path": "catalogs/sources/r000001/p000001.json",
+          "sha256": "04188374410ba30fb41efbc80ff55423687c5bf91df0ee7af88ef9482ca64be6",
+          "bytes": 91,
+          "count": 0,
+          "page": 1,
+          "revision": 1
+        }
+      ]
+    },
+    "files": {
+      "count": 0,
+      "pages": [
+        {
+          "path": "catalogs/files/r000001/p000001.json",
+          "sha256": "baef8455e3e26caafdbcb05671e743bb08fe409e950b5abde8515966ca0b5612",
+          "bytes": 89,
+          "count": 0,
+          "page": 1,
+          "revision": 1
+        }
+      ]
+    },
+    "materials": {
+      "count": 0,
+      "pages": [
+        {
+          "path": "catalogs/materials/r000001/p000001.json",
+          "sha256": "87db9156daa85a31f8634cb779408c05393a607e9836ac9ad1dc142680fb8b10",
+          "bytes": 93,
+          "count": 0,
+          "page": 1,
+          "revision": 1
+        }
+      ]
+    },
+    "models": {
+      "count": 0,
+      "pages": [
+        {
+          "path": "catalogs/models/r000001/p000001.json",
+          "sha256": "0c06f30db30ca0a11244becfeab82ba7d0173761d4a6480eff9a0aaebca6310a",
+          "bytes": 90,
+          "count": 0,
+          "page": 1,
+          "revision": 1
+        }
+      ]
+    },
+    "campaigns": {
+      "count": 0,
+      "pages": [
+        {
+          "path": "catalogs/campaigns/r000001/p000001.json",
+          "sha256": "227ef535048991e565e2fb14a7b2d8bf7228083e0c68fac01bb4194695af1f6d",
+          "bytes": 93,
+          "count": 0,
+          "page": 1,
+          "revision": 1
+        }
+      ]
+    },
+    "releases": {
+      "count": 0,
+      "pages": [
+        {
+          "path": "catalogs/releases/r000001/p000001.json",
+          "sha256": "cf4126677bd41e87b60da90b430433a5c183e03c2c7d52c5936d1ebd954f10d5",
+          "bytes": 92,
+          "count": 0,
+          "page": 1,
+          "revision": 1
+        }
+      ]
+    }
+  },
+  "capabilities": [
+    "placement.v1",
+    "physics.v1",
+    "motion.v1",
+    "lighting.v1",
+    "support-surface.v1",
+    "interaction.v1",
+    "material.pbr.v1",
+    "geometry.pdb.v1",
+    "geometry.glb.v1"
+  ]
+}

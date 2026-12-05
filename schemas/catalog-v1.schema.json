@@ -1,0 +1,2276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:plandepth:catalog:1",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/version"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "https": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "localized": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "ar": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "fa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "tr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "fr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "es": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "de": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "ru": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "it": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "pt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "hi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "en",
+        "ar"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "enum": [
+        "active",
+        "hidden",
+        "retired",
+        "draft"
+      ]
+    },
+    "rights": {
+      "type": "object",
+      "properties": {
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "redistributionAllowed": {
+          "type": "boolean"
+        },
+        "attribution": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "licenseUrl": {
+          "$ref": "#/$defs/https"
+        }
+      },
+      "required": [
+        "license",
+        "redistributionAllowed"
+      ],
+      "additionalProperties": false
+    },
+    "category": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "$ref": "#/$defs/localized"
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "model",
+              "material"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "parentId",
+        "kinds",
+        "order",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "company": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/version"
+        },
+        "name": {
+          "$ref": "#/$defs/localized"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "manufacturer",
+              "brand",
+              "supplier",
+              "designer",
+              "distributor"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "countryCode": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "website": {
+          "$ref": "#/$defs/https"
+        },
+        "logoFile": {
+          "$ref": "#/$defs/ref"
+        },
+        "description": {
+          "$ref": "#/$defs/localized"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "name",
+        "roles",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/version"
+        },
+        "name": {
+          "$ref": "#/$defs/localized"
+        },
+        "type": {
+          "enum": [
+            "in-house",
+            "licensed-library",
+            "manufacturer",
+            "supplier",
+            "open-source",
+            "user-authorized",
+            "other"
+          ]
+        },
+        "website": {
+          "$ref": "#/$defs/https"
+        },
+        "companyId": {
+          "$ref": "#/$defs/id"
+        },
+        "rights": {
+          "$ref": "#/$defs/rights"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "name",
+        "type",
+        "rights",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "file": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/version"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "format": {
+          "enum": [
+            "pdb",
+            "glb",
+            "gltf",
+            "bin",
+            "webp",
+            "png",
+            "jpg",
+            "ktx2",
+            "ies",
+            "json",
+            "zip",
+            "other"
+          ]
+        },
+        "compression": {
+          "enum": [
+            "none",
+            "gzip",
+            "meshopt",
+            "draco",
+            "zstd"
+          ]
+        },
+        "url": {
+          "$ref": "#/$defs/https"
+        },
+        "releaseTag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "sha256",
+        "bytes",
+        "format",
+        "compression",
+        "url",
+        "releaseTag"
+      ],
+      "additionalProperties": false
+    },
+    "texture": {
+      "type": "object",
+      "properties": {
+        "semantic": {
+          "enum": [
+            "baseColor",
+            "normal",
+            "roughness",
+            "metallic",
+            "ambientOcclusion",
+            "height",
+            "emissive",
+            "opacity",
+            "packed",
+            "clearCoat",
+            "transmission",
+            "specular"
+          ]
+        },
+        "file": {
+          "$ref": "#/$defs/ref"
+        },
+        "colorSpace": {
+          "enum": [
+            "srgb",
+            "linear"
+          ]
+        },
+        "channels": {
+          "type": "object",
+          "properties": {
+            "r": {
+              "enum": [
+                "roughness",
+                "metallic",
+                "ambientOcclusion",
+                "height",
+                "normalX",
+                "normalY",
+                "normalZ",
+                "opacity",
+                "emissive",
+                "unused"
+              ]
+            },
+            "g": {
+              "enum": [
+                "roughness",
+                "metallic",
+                "ambientOcclusion",
+                "height",
+                "normalX",
+                "normalY",
+                "normalZ",
+                "opacity",
+                "emissive",
+                "unused"
+              ]
+            },
+            "b": {
+              "enum": [
+                "roughness",
+                "metallic",
+                "ambientOcclusion",
+                "height",
+                "normalX",
+                "normalY",
+                "normalZ",
+                "opacity",
+                "emissive",
+                "unused"
+              ]
+            },
+            "a": {
+              "enum": [
+                "roughness",
+                "metallic",
+                "ambientOcclusion",
+                "height",
+                "normalX",
+                "normalY",
+                "normalZ",
+                "opacity",
+                "emissive",
+                "unused"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "uvSet": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "semantic",
+        "file",
+        "colorSpace"
+      ],
+      "additionalProperties": false
+    },
+    "pbr": {
+      "type": "object",
+      "properties": {
+        "baseColorRGBA": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "metallic": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "normalScale": {
+          "type": "number",
+          "minimum": 0
+        },
+        "occlusionStrength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "emissiveRGB": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "emissiveStrength": {
+          "type": "number",
+          "minimum": 0
+        },
+        "alphaMode": {
+          "enum": [
+            "opaque",
+            "mask",
+            "blend"
+          ]
+        },
+        "alphaCutoff": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "doubleSided": {
+          "type": "boolean"
+        },
+        "transmission": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "ior": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "clearCoat": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "baseColorRGBA",
+        "metallic",
+        "roughness",
+        "alphaMode"
+      ],
+      "additionalProperties": false
+    },
+    "material": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/version"
+        },
+        "name": {
+          "$ref": "#/$defs/localized"
+        },
+        "categoryIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "description": {
+          "$ref": "#/$defs/localized"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "uniqueItems": true
+        },
+        "styleIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "companyId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "brandId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supplierIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "source": {
+          "$ref": "#/$defs/ref"
+        },
+        "rights": {
+          "$ref": "#/$defs/rights"
+        },
+        "product": {
+          "type": "object",
+          "properties": {
+            "sku": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "purchaseUrl": {
+              "$ref": "#/$defs/https"
+            },
+            "originCountry": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            },
+            "price": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "currency": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$"
+                }
+              },
+              "required": [
+                "amount",
+                "currency"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "thumbnail": {
+          "$ref": "#/$defs/ref"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "minAppVersion": {
+          "type": "string",
+          "pattern": "^\\d+(\\.\\d+){0,3}$"
+        },
+        "requiredCapabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "legacyId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "pbr": {
+          "$ref": "#/$defs/pbr"
+        },
+        "textures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/texture"
+          }
+        },
+        "tileSizeM": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "fallbackColorRGBA": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "name",
+        "categoryIds",
+        "source",
+        "rights",
+        "status",
+        "minAppVersion",
+        "requiredCapabilities",
+        "pbr",
+        "textures"
+      ],
+      "additionalProperties": false
+    },
+    "selector": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "pdb-role"
+            },
+            "role": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          },
+          "required": [
+            "type",
+            "role"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "gltf-node"
+            },
+            "node": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "node"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "mesh-part"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "type",
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "part": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "selector": {
+          "$ref": "#/$defs/selector"
+        },
+        "label": {
+          "$ref": "#/$defs/localized"
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "materialSlots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "selector",
+        "materialSlots"
+      ],
+      "additionalProperties": false
+    },
+    "slot": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "defaultMaterial": {
+          "$ref": "#/$defs/ref"
+        },
+        "allowedMaterials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref"
+          },
+          "uniqueItems": true
+        },
+        "userEditable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "defaultMaterial",
+        "allowedMaterials",
+        "userEditable"
+      ],
+      "additionalProperties": false
+    },
+    "anchor": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "surface": {
+          "enum": [
+            "floor",
+            "wall",
+            "ceiling",
+            "object-surface",
+            "opening",
+            "free"
+          ]
+        },
+        "positionM": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "snapDistanceM": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "alignToSurface": {
+          "type": "boolean"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "partId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "surface",
+        "positionM",
+        "normal",
+        "snapDistanceM",
+        "alignToSurface",
+        "required"
+      ],
+      "additionalProperties": false
+    },
+    "collider": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "shape": {
+              "const": "box"
+            },
+            "centerM": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "sizeM": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "rotationDeg": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "partId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "shape",
+            "centerM",
+            "sizeM"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "shape": {
+              "const": "sphere"
+            },
+            "centerM": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "radiusM": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "partId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "shape",
+            "centerM",
+            "radiusM"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "shape": {
+              "const": "capsule"
+            },
+            "centerM": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "radiusM": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "heightM": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "axis": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "partId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "shape",
+            "centerM",
+            "radiusM",
+            "heightM",
+            "axis"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "shape": {
+              "const": "convex"
+            },
+            "file": {
+              "$ref": "#/$defs/ref"
+            },
+            "partId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "shape",
+            "file"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "placement": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "placement"
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/anchor"
+          },
+          "minItems": 1
+        },
+        "allowFreeMove": {
+          "type": "boolean"
+        },
+        "rotationStepDeg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 360
+        },
+        "allowScale": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "anchors",
+        "allowFreeMove"
+      ],
+      "additionalProperties": false
+    },
+    "physics": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "physics"
+        },
+        "bodyType": {
+          "enum": [
+            "static",
+            "kinematic",
+            "dynamic"
+          ]
+        },
+        "colliders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/collider"
+          }
+        },
+        "massKg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "friction": {
+          "type": "number",
+          "minimum": 0
+        },
+        "restitution": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "blocksWalk": {
+          "type": "boolean"
+        },
+        "sensorOnly": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "bodyType",
+        "colliders"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "bodyType": {
+                "const": "dynamic"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "massKg"
+            ]
+          }
+        }
+      ]
+    },
+    "joint": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "revolute",
+            "prismatic",
+            "continuous-rotation"
+          ]
+        },
+        "partId": {
+          "$ref": "#/$defs/id"
+        },
+        "pivotM": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "axis": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "deg",
+            "m"
+          ]
+        },
+        "speedPerSecond": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "initial": {
+          "type": "number"
+        },
+        "groupId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "partId",
+        "pivotM",
+        "axis",
+        "min",
+        "max",
+        "unit",
+        "initial"
+      ],
+      "additionalProperties": false
+    },
+    "motion": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "motion"
+        },
+        "joints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/joint"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "type",
+        "joints"
+      ],
+      "additionalProperties": false
+    },
+    "light": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "point",
+            "spot",
+            "directional"
+          ]
+        },
+        "positionM": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "direction": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "partId": {
+          "$ref": "#/$defs/id"
+        },
+        "emissivePartIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "colorRGB": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "temperatureK": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 20000
+        },
+        "intensity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "intensityUnit": {
+          "enum": [
+            "lm",
+            "cd",
+            "lux"
+          ]
+        },
+        "rangeM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "innerConeDeg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 90
+        },
+        "outerConeDeg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 90
+        },
+        "castsShadows": {
+          "type": "boolean"
+        },
+        "powerGroupId": {
+          "$ref": "#/$defs/id"
+        },
+        "iesFile": {
+          "$ref": "#/$defs/ref"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "positionM",
+        "emissivePartIds",
+        "colorRGB",
+        "intensity",
+        "intensityUnit",
+        "castsShadows",
+        "powerGroupId"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "spot"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "direction",
+              "innerConeDeg",
+              "outerConeDeg",
+              "rangeM"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "point"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rangeM"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "directional"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "direction"
+            ],
+            "properties": {
+              "intensityUnit": {
+                "const": "lux"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "powerGroup": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "$ref": "#/$defs/localized"
+        },
+        "defaultOn": {
+          "type": "boolean"
+        },
+        "dimmable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "defaultOn",
+        "dimmable"
+      ],
+      "additionalProperties": false
+    },
+    "lighting": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "lighting"
+        },
+        "lights": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/light"
+          },
+          "minItems": 1
+        },
+        "powerGroups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/powerGroup"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "type",
+        "lights",
+        "powerGroups"
+      ],
+      "additionalProperties": false
+    },
+    "support": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "support-surface"
+        },
+        "surfaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "partId": {
+                "$ref": "#/$defs/id"
+              },
+              "positionM": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "normal": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "sizeM": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "maxLoadKg": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "positionM",
+              "normal",
+              "sizeM"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "type",
+        "surfaces"
+      ],
+      "additionalProperties": false
+    },
+    "interaction": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "interaction"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "label": {
+                "$ref": "#/$defs/localized"
+              },
+              "kind": {
+                "enum": [
+                  "toggle-power",
+                  "toggle-joint",
+                  "set-joint",
+                  "set-brightness"
+                ]
+              },
+              "targetId": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "kind",
+              "targetId"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "type",
+        "actions"
+      ],
+      "additionalProperties": false
+    },
+    "component": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/placement"
+        },
+        {
+          "$ref": "#/$defs/physics"
+        },
+        {
+          "$ref": "#/$defs/motion"
+        },
+        {
+          "$ref": "#/$defs/lighting"
+        },
+        {
+          "$ref": "#/$defs/support"
+        },
+        {
+          "$ref": "#/$defs/interaction"
+        }
+      ]
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/version"
+        },
+        "name": {
+          "$ref": "#/$defs/localized"
+        },
+        "categoryIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "description": {
+          "$ref": "#/$defs/localized"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "uniqueItems": true
+        },
+        "styleIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "companyId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "brandId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supplierIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "source": {
+          "$ref": "#/$defs/ref"
+        },
+        "rights": {
+          "$ref": "#/$defs/rights"
+        },
+        "product": {
+          "type": "object",
+          "properties": {
+            "sku": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "purchaseUrl": {
+              "$ref": "#/$defs/https"
+            },
+            "originCountry": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            },
+            "price": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "currency": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$"
+                }
+              },
+              "required": [
+                "amount",
+                "currency"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "thumbnail": {
+          "$ref": "#/$defs/ref"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "minAppVersion": {
+          "type": "string",
+          "pattern": "^\\d+(\\.\\d+){0,3}$"
+        },
+        "requiredCapabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "legacyId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "dimensionsM": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "coordinateSystem": {
+          "const": "local-x-width-y-up-z-depth-metres"
+        },
+        "geometry": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "enum": [
+                "pdb",
+                "glb"
+              ]
+            },
+            "high": {
+              "$ref": "#/$defs/ref"
+            },
+            "mid": {
+              "$ref": "#/$defs/ref"
+            },
+            "far": {
+              "$ref": "#/$defs/ref"
+            },
+            "trianglesHigh": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "trianglesMid": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "trianglesFar": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "format",
+            "high"
+          ],
+          "additionalProperties": false
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          }
+        },
+        "materialSlots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slot"
+          }
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/component"
+          }
+        },
+        "collisionRevision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "name",
+        "categoryIds",
+        "source",
+        "rights",
+        "status",
+        "minAppVersion",
+        "requiredCapabilities",
+        "dimensionsM",
+        "coordinateSystem",
+        "geometry",
+        "parts",
+        "materialSlots",
+        "components"
+      ],
+      "additionalProperties": false
+    },
+    "campaign": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/version"
+        },
+        "companyId": {
+          "$ref": "#/$defs/id"
+        },
+        "assetIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "label": {
+          "$ref": "#/$defs/localized"
+        },
+        "startAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "placements": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "library",
+              "search",
+              "company-page"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "disclosure": {
+          "const": "sponsored"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "companyId",
+        "assetIds",
+        "label",
+        "startAt",
+        "endAt",
+        "placements",
+        "disclosure",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "release": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/version"
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "fileCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "published",
+            "retired"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "tag",
+        "publishedAt",
+        "fileCount",
+        "bytes",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "kind": {
+          "enum": [
+            "categories",
+            "companies",
+            "sources",
+            "files",
+            "materials",
+            "models",
+            "campaigns",
+            "releases"
+          ]
+        },
+        "revision": {
+          "$ref": "#/$defs/version"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "items": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "revision",
+        "page",
+        "items"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "categories"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/category"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "companies"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/company"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "sources"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/source"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "files"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/file"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "materials"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/material"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "models"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/model"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "campaigns"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/campaign"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "releases"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/release"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "pageRef": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^catalogs/[a-z]+/r[0-9]{6}/p[0-9]{6}\\.json$"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 262144
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "revision": {
+          "$ref": "#/$defs/version"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "bytes",
+        "count",
+        "page",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "collection": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pageRef"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "count",
+        "pages"
+      ],
+      "additionalProperties": false
+    },
+    "index": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "catalogRevision": {
+          "$ref": "#/$defs/version"
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "state": {
+          "enum": [
+            "bootstrap",
+            "active"
+          ]
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "en",
+              "ar",
+              "fa",
+              "tr",
+              "fr",
+              "es",
+              "de",
+              "ru",
+              "it",
+              "pt",
+              "hi",
+              "id"
+            ]
+          },
+          "minItems": 12,
+          "maxItems": 12,
+          "uniqueItems": true
+        },
+        "fallbackLanguage": {
+          "const": "en"
+        },
+        "units": {
+          "const": "m-kg-s-deg"
+        },
+        "coordinateSystem": {
+          "const": "local-x-width-y-up-z-depth-metres"
+        },
+        "pageMaxBytes": {
+          "const": 262144
+        },
+        "releaseMaxFiles": {
+          "const": 500
+        },
+        "collections": {
+          "type": "object",
+          "properties": {
+            "categories": {
+              "$ref": "#/$defs/collection"
+            },
+            "companies": {
+              "$ref": "#/$defs/collection"
+            },
+            "sources": {
+              "$ref": "#/$defs/collection"
+            },
+            "files": {
+              "$ref": "#/$defs/collection"
+            },
+            "materials": {
+              "$ref": "#/$defs/collection"
+            },
+            "models": {
+              "$ref": "#/$defs/collection"
+            },
+            "campaigns": {
+              "$ref": "#/$defs/collection"
+            },
+            "releases": {
+              "$ref": "#/$defs/collection"
+            }
+          },
+          "required": [
+            "categories",
+            "companies",
+            "sources",
+            "files",
+            "materials",
+            "models",
+            "campaigns",
+            "releases"
+          ],
+          "additionalProperties": false
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "catalogRevision",
+        "publishedAt",
+        "state",
+        "languages",
+        "fallbackLanguage",
+        "units",
+        "coordinateSystem",
+        "pageMaxBytes",
+        "releaseMaxFiles",
+        "collections",
+        "capabilities"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/index"
+    },
+    {
+      "$ref": "#/$defs/page"
+    }
+  ]
+}
