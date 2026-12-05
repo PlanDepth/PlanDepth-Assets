@@ -737,7 +737,13 @@
             "role": {
               "type": "integer",
               "minimum": 0,
-              "maximum": 65535
+              "maximum": 7
+            },
+            "joint": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12,
+              "default": 0
             }
           },
           "required": [

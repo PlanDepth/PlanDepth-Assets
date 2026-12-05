@@ -24,7 +24,7 @@ Static, versioned JSON catalog for PlanDepth. This repository is the future data
 | campaigns | Company, assets, publishing interval, and explicit "sponsored" disclosure |
 | releases | Published release tag, asset count and byte total |
 
-Names support 12 language keys; every localized record requires English and Arabic in v1 and falls back to English if a locale is missing. Model coordinate system is local X=width, Y=up, Z=depth, meters; sizes and collision boxes from legacy millimeters must be converted by Studio. PDB legacy IDs and role selectors are preserved during migration. A GLB node index selector is available as a future format contract, not an assertion that the current app supports downloading GLB.
+Names support 12 language keys; every localized record requires English and Arabic in v1 and falls back to English if a locale is missing. Model coordinate system is local X=width, Y=up, Z=depth, meters; sizes and collision boxes from legacy millimeters must be converted by Studio. PDB legacy IDs and role + joint selectors are preserved (missing joint means 0) during migration. A GLB node index selector is available as a future format contract, not an assertion that the current app supports downloading GLB.
 
 The components are declarative data, not executable code:
 - placement: local anchors, required floor/wall/ceiling/object/opening/free placement, normal and snap distance.
